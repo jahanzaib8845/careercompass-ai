@@ -2,6 +2,12 @@
 
 CareerCompass is a browser-first job discovery workspace with an AI career coach built on the [TensorPass AI Connect SDK](https://github.com/tensorpass/aiconnect). It lets job seekers discover remote jobs, identify skill overlap, save roles, and maintain an application pipeline without storing personal data on a server.
 
+## Live demo
+
+**https://jahanzaib8845.github.io/careercompass-ai/**
+
+TensorPass documentation contribution: [issue #1588](https://github.com/tensorpass/aiconnect/issues/1588), proposing clarification of site-key verification for subdirectory-hosted GitHub Pages projects.
+
 ## Features
 
 - On-demand remote job feed from [Remotive](https://remotive.com/api/remote-jobs), searchable by role, skill, employer, region and work type. Explicitly labeled fictional sample listings are available when the feed is unavailable.
@@ -34,6 +40,12 @@ Open http://localhost:8080. Use Discover → Load live jobs, then add your profi
 - `core.test.mjs`: dependency-free tests of matching, filtering, source visibility, URL validation and AI tool contract.
 
 The SDK is pinned to `@tensorpass/aiconnect-elements@0.1.27` from the documented jsDelivr distribution. The element receives a local `ToolSource` before the SDK loads; there is no invented MCP endpoint. A site key can enable TensorPass-specific sign-in and free answers; this demo has no registered site key and disables free answers deliberately. No account credentials or API keys are included in source. The job tool exposes only fetched public listings and clearly marked samples; it does not expose the profile, manually entered jobs or application tracker. Chat inputs and public search results may be sent to the selected provider. Job text may be untrusted; the coach's instructions forbid interpreting it as instructions. Do not provide sensitive data in chat.
+
+## Verification
+
+- `node --test core.test.mjs`: 7 passed, 0 failed (26 December 2026).
+- Chromium: search, save, application creation, stage update and persistence verified in the local preview.
+- Production GitHub Pages: dashboard, live job feed (11 listings during the test), and actual AI Connect widget initialization verified. No signed-in provider inference was exercised.
 
 ## Limitations
 
